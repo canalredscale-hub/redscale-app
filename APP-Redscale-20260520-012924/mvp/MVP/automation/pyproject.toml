@@ -1,0 +1,6 @@
+[project]
+name = "redscale-automation-placeholder"
+version = "0.1.0"
+description = "Placeholder da camada futura de automacoes do MVP Redscale."
+requires-python = ">=3.14"
+dependencies = []

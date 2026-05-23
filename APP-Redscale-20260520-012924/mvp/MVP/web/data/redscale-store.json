@@ -1,0 +1,856 @@
+{
+  "users": [
+    {
+      "id": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "email": "demo@redscale.company",
+      "name": "Equipe Redscale Demo",
+      "passwordHash": "$2b$10$Q2bZmFEg1.qny7fOuNtXy.hMJxuQ0LiuUi305M598DQj6EB7np97O",
+      "createdAt": "2026-05-22T22:18:48.005Z",
+      "updatedAt": "2026-05-22T22:18:48.005Z"
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "slug": "redscale-studio",
+      "name": "Redscale Studio",
+      "description": "Workspace principal para validar o MVP e seus fluxos persistidos.",
+      "plan": "FFA",
+      "createdAt": "2026-05-22T22:18:48.005Z",
+      "updatedAt": "2026-05-22T22:18:48.005Z"
+    },
+    {
+      "id": "b59d4103-f62e-4511-a0de-894fc5b84f79",
+      "slug": "fluxo-beta",
+      "name": "Fluxo Beta",
+      "description": "Workspace secundário para demonstrar o shell multi-tenant.",
+      "plan": "Early Access",
+      "createdAt": "2026-05-22T22:18:48.005Z",
+      "updatedAt": "2026-05-22T22:18:48.005Z"
+    }
+  ],
+  "memberships": [
+    {
+      "id": "7e4f9cbb-0871-470f-9e70-230abdb0c2c1",
+      "userId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "role": "owner"
+    },
+    {
+      "id": "65d5c5eb-13f8-4feb-9d04-bb901a1d3bef",
+      "userId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "b59d4103-f62e-4511-a0de-894fc5b84f79",
+      "role": "owner"
+    }
+  ],
+  "visualizations": [
+    {
+      "id": "c29394db-c84a-49fb-86d9-f2ce6d345350",
+      "workspaceId": "b59d4103-f62e-4511-a0de-894fc5b84f79",
+      "ownerId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "title": "Fluxo guiado 1",
+      "summary": "Modelo base com 5 cards e 5 conexões para acelerar o primeiro mapeamento.",
+      "theme": "ember",
+      "status": "active",
+      "nodes": [
+        {
+          "id": "n-intake",
+          "type": "signal",
+          "position": {
+            "x": 40,
+            "y": 120
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Intake de demanda",
+            "note": "Captura objetivo, contexto e data de resposta para a célula de trabalho.",
+            "hue": "ember"
+          },
+          "measured": {
+            "width": 244,
+            "height": 138
+          }
+        },
+        {
+          "id": "n-context",
+          "type": "signal",
+          "position": {
+            "x": 360,
+            "y": 60
+          },
+          "style": {
+            "width": 250,
+            "height": 160
+          },
+          "data": {
+            "title": "Mapa de contexto",
+            "note": "Organiza restrições, usuários envolvidos, dependências e hipótese de valor.",
+            "hue": "gold"
+          },
+          "measured": {
+            "width": 250,
+            "height": 160
+          }
+        },
+        {
+          "id": "n-flow",
+          "type": "signal",
+          "position": {
+            "x": 700,
+            "y": 120
+          },
+          "style": {
+            "width": 260,
+            "height": 148
+          },
+          "data": {
+            "title": "Fluxo operacional",
+            "note": "Sequência das etapas visuais, conexões e transições críticas do processo.",
+            "hue": "teal"
+          },
+          "measured": {
+            "width": 260,
+            "height": 148
+          }
+        },
+        {
+          "id": "n-proof",
+          "type": "signal",
+          "position": {
+            "x": 370,
+            "y": 310
+          },
+          "style": {
+            "width": 240,
+            "height": 146
+          },
+          "data": {
+            "title": "Prova do MVP",
+            "note": "Define o menor teste fim a fim: criar, conectar, salvar e reabrir o fluxo.",
+            "hue": "slate"
+          },
+          "measured": {
+            "width": 240,
+            "height": 146
+          }
+        },
+        {
+          "id": "n-launch",
+          "type": "signal",
+          "position": {
+            "x": 710,
+            "y": 330
+          },
+          "style": {
+            "width": 254,
+            "height": 150
+          },
+          "data": {
+            "title": "Go-live guiado",
+            "note": "Checklist operacional, limitações conhecidas e próximos passos do produto.",
+            "hue": "ember"
+          },
+          "measured": {
+            "width": 254,
+            "height": 150
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-intake-context",
+          "source": "n-intake",
+          "target": "n-context",
+          "type": "smoothstep",
+          "markerEnd": {}
+        },
+        {
+          "id": "e-context-flow",
+          "source": "n-context",
+          "target": "n-flow",
+          "type": "smoothstep",
+          "markerEnd": {}
+        },
+        {
+          "id": "e-context-proof",
+          "source": "n-context",
+          "target": "n-proof",
+          "type": "smoothstep",
+          "markerEnd": {}
+        },
+        {
+          "id": "e-proof-launch",
+          "source": "n-proof",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {}
+        },
+        {
+          "id": "e-flow-launch",
+          "source": "n-flow",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {}
+        }
+      ],
+      "viewport": {
+        "x": 7.320346320346289,
+        "y": 74.16233766233762,
+        "zoom": 1.091991341991342
+      },
+      "createdAt": "2026-05-22T22:22:26.778Z",
+      "updatedAt": "2026-05-22T22:22:28.188Z"
+    },
+    {
+      "id": "0bf58ae3-5629-4223-9dbb-c44a26b96e42",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "ownerId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "title": "Nova visualização 2",
+      "summary": "Estrutura em branco para desenhar o fluxo do zero.",
+      "theme": "ember",
+      "status": "active",
+      "nodes": [
+        {
+          "id": "n-intake",
+          "type": "signal",
+          "position": {
+            "x": 40,
+            "y": 120
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Intake de demanda",
+            "note": "Captura objetivo, contexto e data de resposta para a célula de trabalho.",
+            "hue": "ember"
+          },
+          "measured": {
+            "width": 244,
+            "height": 138
+          }
+        },
+        {
+          "id": "n-context",
+          "type": "signal",
+          "position": {
+            "x": 360,
+            "y": 60
+          },
+          "style": {
+            "width": 250,
+            "height": 160
+          },
+          "data": {
+            "title": "Mapa de contexto",
+            "note": "Organiza restrições, usuários envolvidos, dependências e hipótese de valor.",
+            "hue": "gold"
+          },
+          "measured": {
+            "width": 250,
+            "height": 160
+          }
+        },
+        {
+          "id": "n-flow",
+          "type": "signal",
+          "position": {
+            "x": 700,
+            "y": 120
+          },
+          "style": {
+            "width": 260,
+            "height": 148
+          },
+          "data": {
+            "title": "Fluxo operacional",
+            "note": "Sequência das etapas visuais, conexões e transições críticas do processo.",
+            "hue": "teal"
+          },
+          "measured": {
+            "width": 260,
+            "height": 148
+          }
+        },
+        {
+          "id": "n-proof",
+          "type": "signal",
+          "position": {
+            "x": 370,
+            "y": 310
+          },
+          "style": {
+            "width": 240,
+            "height": 146
+          },
+          "data": {
+            "title": "Prova do MVP",
+            "note": "Define o menor teste fim a fim: criar, conectar, salvar e reabrir o fluxo.",
+            "hue": "slate"
+          },
+          "measured": {
+            "width": 240,
+            "height": 146
+          }
+        },
+        {
+          "id": "n-launch",
+          "type": "signal",
+          "position": {
+            "x": 710,
+            "y": 330
+          },
+          "style": {
+            "width": 254,
+            "height": 150
+          },
+          "data": {
+            "title": "Go-live guiado",
+            "note": "Checklist operacional, limitações conhecidas e próximos passos do produto.",
+            "hue": "ember"
+          },
+          "measured": {
+            "width": 254,
+            "height": 150
+          }
+        },
+        {
+          "id": "node-24f5c846-9c2e-45bd-b963-75d3e20da056",
+          "type": "signal",
+          "position": {
+            "x": 270,
+            "y": 200
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Novo card 6",
+            "note": "Contextualize uma etapa, decisão ou artefato do fluxo.",
+            "hue": "teal"
+          },
+          "measured": {
+            "width": 244,
+            "height": 138
+          }
+        },
+        {
+          "id": "node-4f2c1c92-aa63-48d7-8e3f-e092e7829dbd",
+          "type": "signal",
+          "position": {
+            "x": 90,
+            "y": 224
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Novo card 7",
+            "note": "Contextualize uma etapa, decisão ou artefato do fluxo.",
+            "hue": "gold"
+          },
+          "measured": {
+            "width": 244,
+            "height": 138
+          }
+        },
+        {
+          "id": "node-69ba51c7-aedc-4226-bc9d-b736c2a92b75",
+          "type": "signal",
+          "position": {
+            "x": 180,
+            "y": 248
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Novo card 8",
+            "note": "Contextualize uma etapa, decisão ou artefato do fluxo.",
+            "hue": "slate"
+          },
+          "measured": {
+            "width": 244,
+            "height": 138
+          }
+        },
+        {
+          "id": "node-73ea38ba-abcb-48d9-aa52-7d19ead06c19",
+          "type": "signal",
+          "position": {
+            "x": 270,
+            "y": 272
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Novo card 9",
+            "note": "Contextualize uma etapa, decisão ou artefato do fluxo.",
+            "hue": "ember"
+          },
+          "measured": {
+            "width": 244,
+            "height": 138
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-intake-context",
+          "source": "n-intake",
+          "target": "n-context",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-context-flow",
+          "source": "n-context",
+          "target": "n-flow",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-context-proof",
+          "source": "n-context",
+          "target": "n-proof",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-proof-launch",
+          "source": "n-proof",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-flow-launch",
+          "source": "n-flow",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        }
+      ],
+      "viewport": {
+        "x": 7.320346320346289,
+        "y": 74.16233766233762,
+        "zoom": 1.091991341991342
+      },
+      "createdAt": "2026-05-22T22:21:32.805Z",
+      "updatedAt": "2026-05-22T22:23:37.682Z"
+    },
+    {
+      "id": "70391060-0544-4b5e-973f-0a8faefab0f1",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "ownerId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "title": "Onboarding do cliente FFA",
+      "summary": "Fluxo base persistido para validar criação, conexão, save e reopen.",
+      "theme": "ember",
+      "status": "active",
+      "nodes": [
+        {
+          "id": "n-intake",
+          "type": "signal",
+          "position": {
+            "x": 40,
+            "y": 120
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Intake de demanda",
+            "note": "Captura objetivo, contexto e data de resposta para a célula de trabalho.",
+            "hue": "ember"
+          }
+        },
+        {
+          "id": "n-context",
+          "type": "signal",
+          "position": {
+            "x": 360,
+            "y": 60
+          },
+          "style": {
+            "width": 250,
+            "height": 160
+          },
+          "data": {
+            "title": "Mapa de contexto",
+            "note": "Organiza restrições, usuários envolvidos, dependências e hipótese de valor.",
+            "hue": "gold"
+          }
+        },
+        {
+          "id": "n-flow",
+          "type": "signal",
+          "position": {
+            "x": 700,
+            "y": 120
+          },
+          "style": {
+            "width": 260,
+            "height": 148
+          },
+          "data": {
+            "title": "Fluxo operacional",
+            "note": "Sequência das etapas visuais, conexões e transições críticas do processo.",
+            "hue": "teal"
+          }
+        },
+        {
+          "id": "n-proof",
+          "type": "signal",
+          "position": {
+            "x": 370,
+            "y": 310
+          },
+          "style": {
+            "width": 240,
+            "height": 146
+          },
+          "data": {
+            "title": "Prova do MVP",
+            "note": "Define o menor teste fim a fim: criar, conectar, salvar e reabrir o fluxo.",
+            "hue": "slate"
+          }
+        },
+        {
+          "id": "n-launch",
+          "type": "signal",
+          "position": {
+            "x": 710,
+            "y": 330
+          },
+          "style": {
+            "width": 254,
+            "height": 150
+          },
+          "data": {
+            "title": "Go-live guiado",
+            "note": "Checklist operacional, limitações conhecidas e próximos passos do produto.",
+            "hue": "ember"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-intake-context",
+          "source": "n-intake",
+          "target": "n-context",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-context-flow",
+          "source": "n-context",
+          "target": "n-flow",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-context-proof",
+          "source": "n-context",
+          "target": "n-proof",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-proof-launch",
+          "source": "n-proof",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-flow-launch",
+          "source": "n-flow",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        }
+      ],
+      "viewport": {
+        "x": 40,
+        "y": 40,
+        "zoom": 0.92
+      },
+      "createdAt": "2026-05-22T22:18:48.005Z",
+      "updatedAt": "2026-05-22T22:18:48.005Z"
+    }
+  ],
+  "templates": [
+    {
+      "id": "1fb5ba33-9c8f-4a00-9641-b705d3a3145e",
+      "name": "Template genérico inicial",
+      "description": "Estrutura base com 5 cards e conexões para iniciar o primeiro fluxo útil.",
+      "nodes": [
+        {
+          "id": "n-intake",
+          "type": "signal",
+          "position": {
+            "x": 40,
+            "y": 120
+          },
+          "style": {
+            "width": 244,
+            "height": 138
+          },
+          "data": {
+            "title": "Intake de demanda",
+            "note": "Captura objetivo, contexto e data de resposta para a célula de trabalho.",
+            "hue": "ember"
+          }
+        },
+        {
+          "id": "n-context",
+          "type": "signal",
+          "position": {
+            "x": 360,
+            "y": 60
+          },
+          "style": {
+            "width": 250,
+            "height": 160
+          },
+          "data": {
+            "title": "Mapa de contexto",
+            "note": "Organiza restrições, usuários envolvidos, dependências e hipótese de valor.",
+            "hue": "gold"
+          }
+        },
+        {
+          "id": "n-flow",
+          "type": "signal",
+          "position": {
+            "x": 700,
+            "y": 120
+          },
+          "style": {
+            "width": 260,
+            "height": 148
+          },
+          "data": {
+            "title": "Fluxo operacional",
+            "note": "Sequência das etapas visuais, conexões e transições críticas do processo.",
+            "hue": "teal"
+          }
+        },
+        {
+          "id": "n-proof",
+          "type": "signal",
+          "position": {
+            "x": 370,
+            "y": 310
+          },
+          "style": {
+            "width": 240,
+            "height": 146
+          },
+          "data": {
+            "title": "Prova do MVP",
+            "note": "Define o menor teste fim a fim: criar, conectar, salvar e reabrir o fluxo.",
+            "hue": "slate"
+          }
+        },
+        {
+          "id": "n-launch",
+          "type": "signal",
+          "position": {
+            "x": 710,
+            "y": 330
+          },
+          "style": {
+            "width": 254,
+            "height": 150
+          },
+          "data": {
+            "title": "Go-live guiado",
+            "note": "Checklist operacional, limitações conhecidas e próximos passos do produto.",
+            "hue": "ember"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-intake-context",
+          "source": "n-intake",
+          "target": "n-context",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-context-flow",
+          "source": "n-context",
+          "target": "n-flow",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-context-proof",
+          "source": "n-context",
+          "target": "n-proof",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-proof-launch",
+          "source": "n-proof",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        },
+        {
+          "id": "e-flow-launch",
+          "source": "n-flow",
+          "target": "n-launch",
+          "type": "smoothstep",
+          "markerEnd": {
+            "type": "arrowclosed"
+          }
+        }
+      ],
+      "workspaceId": null,
+      "createdAt": "2026-05-22T22:18:48.005Z",
+      "updatedAt": "2026-05-22T22:18:48.005Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "5a249e19-e281-4789-bc5b-02c733d50b02",
+      "title": "Template base pronto",
+      "body": "Abra o fluxo onboarding para validar a reabertura do canvas.",
+      "kind": "success",
+      "readAt": null,
+      "userId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "createdAt": "2026-05-22T22:18:48.005Z"
+    },
+    {
+      "id": "230ae1e8-aba9-4c4d-bbea-bb6e776710c9",
+      "title": "Billing ainda stubado",
+      "body": "A área de assinatura foi mantida em modo demonstrativo até a definição do provedor final.",
+      "kind": "warning",
+      "readAt": null,
+      "userId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "createdAt": "2026-05-22T22:18:48.005Z"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "b5949344-9089-4163-8e9f-0a6de4fe178f",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "provider": "pending",
+      "plan": "FFA",
+      "status": "stub",
+      "seats": 5,
+      "renewalAt": null
+    },
+    {
+      "id": "033aa259-13e9-48ef-b198-647a8937ad8c",
+      "workspaceId": "b59d4103-f62e-4511-a0de-894fc5b84f79",
+      "provider": "pending",
+      "plan": "Beta",
+      "status": "stub",
+      "seats": 3,
+      "renewalAt": null
+    }
+  ],
+  "auditEvents": [
+    {
+      "id": "db44583d-5919-43f8-b8d4-4bd802537cdc",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "kind": "seed.bootstrap",
+      "details": "Seed do MVP aplicada com template genérico, workspace principal e assinatura stubada.",
+      "createdAt": "2026-05-22T22:18:48.005Z"
+    },
+    {
+      "id": "f57ac8d3-8a32-4a09-8b4c-d38570cb2e87",
+      "createdAt": "2026-05-22T22:21:39.342Z",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "kind": "view.saved",
+      "details": "View 0bf58ae3-5629-4223-9dbb-c44a26b96e42 salva com 1 cards e 0 conexões."
+    },
+    {
+      "id": "1fcc36e5-697e-42cb-abc4-593ff13bf73d",
+      "createdAt": "2026-05-22T22:21:41.962Z",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "kind": "view.saved",
+      "details": "View 0bf58ae3-5629-4223-9dbb-c44a26b96e42 salva com 5 cards e 5 conexões."
+    },
+    {
+      "id": "c5967ff0-f8f5-489d-a382-ac59b3f39915",
+      "createdAt": "2026-05-22T22:21:49.329Z",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "kind": "view.saved",
+      "details": "View 0bf58ae3-5629-4223-9dbb-c44a26b96e42 salva com 6 cards e 5 conexões."
+    },
+    {
+      "id": "a9208c6b-f608-4096-86d7-0f2435c20ac9",
+      "createdAt": "2026-05-22T22:21:56.376Z",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "kind": "view.saved",
+      "details": "View 0bf58ae3-5629-4223-9dbb-c44a26b96e42 salva com 9 cards e 5 conexões."
+    },
+    {
+      "id": "91c32826-6499-4865-acbc-5729e2753abc",
+      "createdAt": "2026-05-22T22:22:28.195Z",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "b59d4103-f62e-4511-a0de-894fc5b84f79",
+      "kind": "view.saved",
+      "details": "View c29394db-c84a-49fb-86d9-f2ce6d345350 salva com 5 cards e 5 conexões."
+    },
+    {
+      "id": "d863ed86-4c77-40ee-8c28-4e50d5cef799",
+      "createdAt": "2026-05-22T22:23:37.691Z",
+      "actorId": "86f36e53-fda5-4945-9d7e-0eb5f6cb4f17",
+      "workspaceId": "c7ebfa38-0a50-48e6-b3ee-4aa7829e84c0",
+      "kind": "view.saved",
+      "details": "View 0bf58ae3-5629-4223-9dbb-c44a26b96e42 salva com 9 cards e 5 conexões."
+    }
+  ]
+}

@@ -1,0 +1,813 @@
+{
+  "meta": {
+    "template_name": "PIF Agents Master Blueprint",
+    "version": "V3",
+    "status": "draft_consolidated",
+    "purpose": "Consolidar respostas do projeto Redscale em estrutura pronta para automação governada até deploy."
+  },
+  "protocol": {
+    "read_order": [
+      "PIF_README.md",
+      "PIF_Project-Initiation-Framework.md",
+      "PIF_Decision_Matrix.md",
+      "PIF_Decision_Matrix.json",
+      "PIF_Preset_Catalog.md",
+      "PIF_Module_Matrix.md",
+      "PIF_Motor_Inicial.md",
+      "PIF_Motor_Final.md"
+    ],
+    "must_show_disclaimer_before_each_question": true,
+    "must_wait_for_answer_between_question_blocks": true,
+    "must_not_invent_missing_information": true,
+    "unknown_answer_token": "[PENDENTE]",
+    "must_separate_fact_from_assumption": true,
+    "approval_required_before_output_generation": true
+  },
+  "routing": {
+    "matrix_reference": {
+      "human": "PIF_Decision_Matrix.md",
+      "machine": "PIF_Decision_Matrix.json"
+    },
+    "classifiers": {
+      "delivery_type": "business_system",
+      "interaction_model": "ui_rich",
+      "runtime": "cloud",
+      "connectivity_profile": "always_online",
+      "user_scale": "small_team",
+      "integration_intensity": "few",
+      "data_risk": "medium",
+      "operational_criticality": "medium",
+      "ai_usage": "none",
+      "tenant_model": "multi_tenant",
+      "platform_style": "custom_code"
+    },
+    "primary_preset": "cloud_business_app",
+    "preset_rationale": "runtime = cloud",
+    "active_overlays": [
+      "frontend_light",
+      "multi_tenant"
+    ],
+    "skipped_modules": [
+      {
+        "module": "preset_design_discovery_service",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_local_offline_tool",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_onprem_business_system",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_api_integration_service",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_cloud_corporate_integrated",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_local_small_team_app",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "overlay_offline_sync",
+        "reason": "Rule not matched: runtime = offline_first OR connectivity_profile = intermittent"
+      },
+      {
+        "module": "overlay_integrations_heavy",
+        "reason": "Rule not matched: integration_intensity = many"
+      },
+      {
+        "module": "overlay_security_strong",
+        "reason": "Rule not matched: data_risk = high"
+      },
+      {
+        "module": "overlay_ops_advanced",
+        "reason": "Rule not matched: operational_criticality = high"
+      },
+      {
+        "module": "overlay_ai_hitl",
+        "reason": "Rule not matched: ai_usage in {assistive, automated_with_hitl}"
+      },
+      {
+        "module": "overlay_low_code_workflow",
+        "reason": "Rule not matched: platform_style in {low_code_workflow, mixed}"
+      }
+    ],
+    "depth_profile": {
+      "overall": "standard",
+      "security": "standard",
+      "operations": "standard",
+      "delivery": "standard"
+    },
+    "decision_trace": [
+      {
+        "stage": "depth_profile",
+        "priority": 10,
+        "rule": "data_risk = high OR runtime = on_prem OR user_scale = corporate OR operational_criticality = high OR integration_intensity = many",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "depth_profile",
+        "priority": 20,
+        "rule": "user_scale in {individual, small_team} AND integration_intensity in {none, few} AND data_risk = low AND operational_criticality = low",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "depth_profile",
+        "priority": 99,
+        "rule": "always",
+        "matched": true,
+        "result": "standard"
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 10,
+        "rule": "delivery_type in {prototype, design_service}",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 20,
+        "rule": "runtime = local AND connectivity_profile = mostly_offline AND user_scale in {individual, small_team} AND integration_intensity in {none, few}",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 30,
+        "rule": "runtime = on_prem",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 40,
+        "rule": "interaction_model = api_service",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 50,
+        "rule": "runtime = cloud AND (user_scale = corporate OR integration_intensity = many OR operational_criticality = high)",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 60,
+        "rule": "runtime = cloud",
+        "matched": true,
+        "result": "cloud_business_app"
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "frontend_light",
+        "rule": "interaction_model in {ui_rich, backoffice_simple, mixed}",
+        "matched": true,
+        "manual": false,
+        "result": "frontend_light"
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "offline_sync",
+        "rule": "runtime = offline_first OR connectivity_profile = intermittent",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "integrations_heavy",
+        "rule": "integration_intensity = many",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "security_strong",
+        "rule": "data_risk = high",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "ops_advanced",
+        "rule": "operational_criticality = high",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "multi_tenant",
+        "rule": "tenant_model = multi_tenant",
+        "matched": true,
+        "manual": false,
+        "result": "multi_tenant"
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "ai_hitl",
+        "rule": "ai_usage in {assistive, automated_with_hitl}",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "low_code_workflow",
+        "rule": "platform_style in {low_code_workflow, mixed}",
+        "matched": false,
+        "manual": false,
+        "result": null
+      }
+    ]
+  },
+  "context": {
+    "project_name": "Redscale",
+    "sponsor": "Assunção sugerida: liderança de produto da Redscale.Company até nomeação nominal do sponsor.",
+    "approvers": [
+      "Liderança de produto",
+      "Liderança de engenharia",
+      "Design/produto",
+      "Responsável comercial-financeiro por billing"
+    ],
+    "problem": "A estruturação de processos e raciocínios está pulverizada em ferramentas desconectadas, rígidas ou estáticas.",
+    "expected_outcome": "Permitir que usuários criem, conectem, salvem e reutilizem fluxos visuais úteis em um canvas simples e inteligente.",
+    "urgency": "Validar a tese e o posicionamento inicial do produto antes de expandir para automações e operações mais profundas.",
+    "business_context": "SaaS brasileiro de whiteboard inteligente para fluxos visuais dinâmicos, com evolução futura para sistema visual de processos e operações.",
+    "users_primary": [
+      "Freelancers",
+      "Consultores",
+      "Analistas",
+      "Gestores de projeto",
+      "Designers de processo",
+      "Pequenos times operacionais"
+    ],
+    "users_secondary": [
+      "Times comerciais",
+      "Times de atendimento",
+      "Times de suporte",
+      "Empreendedores solo",
+      "Usuários avaliando o plano FFA"
+    ],
+    "critical_journeys": [
+      "Autenticar e acessar o app",
+      "Criar uma nova visualização e nomeá-la",
+      "Criar, mover, redimensionar e personalizar cards",
+      "Conectar cards manualmente e por proximidade",
+      "Salvar e reabrir uma visualização existente"
+    ],
+    "dependencies_external": [
+      "React Flow / @xyflow/react",
+      "Provedor de autenticação",
+      "Banco PostgreSQL",
+      "Provedor de billing por assinatura",
+      "Hosting/deploy cloud",
+      "E-mail transacional e analytics"
+    ]
+  },
+  "product": {
+    "objective": "Entregar um SaaS visual que transforme a organização de ideias, processos e operações em fluxos dinâmicos editáveis e persistidos.",
+    "mvp_scope": [
+      "Login simples com e-mail e senha",
+      "Tela principal com Ver tudo e Nova visualização",
+      "Canvas com React Flow, Background, Controls e MiniMap",
+      "Criação, movimentação, redimensionamento e personalização básica de cards",
+      "Conexão manual e por proximidade/sobreposição",
+      "Persistência de visualizações com save e reopen",
+      "Template genérico inicial",
+      "Painel lateral de propriedades"
+    ],
+    "non_scope": [
+      "Colaboração em tempo real",
+      "Multiplayer",
+      "Integrações externas pesadas",
+      "API pública e webhooks",
+      "Automação real",
+      "SSO",
+      "Marketplace de templates",
+      "Auditoria completa e relatórios avançados"
+    ],
+    "use_cases": [
+      {
+        "name": "Criar fluxo visual do zero",
+        "actor": "Usuário autenticado",
+        "trigger": "Clica em Nova visualização",
+        "expected_result": "Abre editor e permite montar cards e conexões",
+        "criticality": "alta"
+      },
+      {
+        "name": "Mapear processo com template genérico",
+        "actor": "Usuário autenticado",
+        "trigger": "Escolhe template em vez de tela em branco",
+        "expected_result": "Fluxo inicial acelera a construção",
+        "criticality": "media"
+      },
+      {
+        "name": "Salvar e reabrir fluxo",
+        "actor": "Usuário autenticado",
+        "trigger": "Retorna ao app depois de editar",
+        "expected_result": "Fluxo é restaurado com cards, conexões e viewport",
+        "criticality": "alta"
+      }
+    ],
+    "business_rules": [
+      "O posicionamento inicial não usa CRM como categoria principal.",
+      "O produto nasce como whiteboard inteligente com liberdade visual primeiro.",
+      "Colaboração em tempo real não entra no MVP.",
+      "Checkout inicial aceita somente cartão de crédito.",
+      "A UI ao usuário final fala em cards e conexões, não em nodes e edges."
+    ],
+    "roles_permissions": [
+      {
+        "role": "Usuário autenticado",
+        "can_view": [
+          "próprias visualizações",
+          "templates permitidos",
+          "configurações da conta"
+        ],
+        "can_create": [
+          "visualizações",
+          "cards",
+          "conexões"
+        ],
+        "can_edit": [
+          "próprias visualizações e propriedades"
+        ],
+        "can_approve": [],
+        "can_delete": [
+          "próprias visualizações"
+        ],
+        "restrictions": [
+          "sem acesso a dados de outros tenants",
+          "sem administração global"
+        ]
+      },
+      {
+        "role": "Admin interno",
+        "can_view": [
+          "dados operacionais necessários para suporte"
+        ],
+        "can_create": [
+          "templates e configurações internas"
+        ],
+        "can_edit": [
+          "configurações do produto e suporte"
+        ],
+        "can_approve": [
+          "mudanças de billing e operação interna"
+        ],
+        "can_delete": [
+          "conteúdos moderados quando necessário"
+        ],
+        "restrictions": [
+          "acesso auditado e limitado ao necessário"
+        ]
+      }
+    ],
+    "ui_surfaces": [
+      "/",
+      "/login",
+      "/forgot-password",
+      "/reset-password",
+      "/pricing",
+      "/app",
+      "/app/views",
+      "/app/views/new",
+      "/app/views/:viewId",
+      "/app/settings",
+      "/app/notifications",
+      "/app/billing"
+    ],
+    "ux_requirements": {
+      "responsive": "Desktop first com adaptação mínima para telas menores.",
+      "accessibility": "Baseline de acessibilidade para fluxos críticos; recomendação WCAG AA.",
+      "design_system": "Assunção sugerida: Tailwind CSS + shadcn/ui com linguagem visual limpa, discreta e orientada ao canvas.",
+      "mvp_web_launcher_required": "Sim"
+    },
+    "success_metrics": [
+      "Número de visualizações úteis salvas por usuários ativos",
+      "Fluxos salvos com pelo menos 5 cards e 4 conexões",
+      "Tempo até criar a primeira visualização",
+      "Taxa de retorno semanal",
+      "Taxa de uso de templates"
+    ],
+    "value_hypothesis": "Um canvas visual flexível reduz a fragmentação operacional e acelera a estruturação de processos e sistemas de trabalho."
+  },
+  "current_state": {
+    "process_description": "A necessidade atual é atendida de forma fragmentada por planilhas, quadros genéricos, documentos, notas, CRMs rígidos e fluxogramas estáticos.",
+    "inputs": [
+      "Ideias",
+      "Processos",
+      "Passos operacionais",
+      "Decisões",
+      "Mapas de trabalho"
+    ],
+    "outputs": [
+      "Fluxos visuais",
+      "Mapas estruturados",
+      "Visualizações salvas e reutilizáveis"
+    ],
+    "pain_points": [
+      "Fragmentação de informação",
+      "Ferramentas rígidas para processos vivos",
+      "Baixa navegabilidade",
+      "Pouca reutilização",
+      "Diagramas sem inteligência operacional"
+    ],
+    "exceptions": [
+      "Usuários podem tentar usar o produto como CRM ou gestor de tarefas cedo demais",
+      "Fluxos mais complexos podem pressionar o MVP a incluir automações antes da hora"
+    ],
+    "existing_systems": [
+      "Planilhas",
+      "Documentos",
+      "Ferramentas de notas",
+      "Quadros genéricos",
+      "CRMs rígidos",
+      "Fluxogramas estáticos"
+    ]
+  },
+  "architecture": {
+    "stack": {
+      "frontend": "Next.js + React + TypeScript + @xyflow/react + Tailwind CSS + shadcn/ui",
+      "backend": "Next.js API routes ou backend separado em NestJS; para MVP, preferência por camada coesa em TypeScript",
+      "database": "PostgreSQL com Prisma",
+      "hosting": "Frontend em Vercel e banco em Neon/Supabase/Railway, ou stack cloud equivalente",
+      "automation": "Sem automação real no MVP; apenas preparação arquitetural para camadas futuras"
+    },
+    "constraints": [
+      "Produto cloud com foco inicial no Brasil",
+      "Checkout inicial só com cartão",
+      "Sem colaboração realtime no MVP",
+      "Arquitetura deve suportar evolução para subfluxos, worktree e workspaces"
+    ],
+    "architecture_style": "Aplicação web cloud multi-tenant, orientada a frontend rico com backend de persistência e serviços de conta/billing.",
+    "modules": [
+      "Autenticação e sessão",
+      "Gestão de visualizações",
+      "Motor de canvas e editor",
+      "Cards e conexões",
+      "Templates",
+      "Persistência e API",
+      "Planos e billing",
+      "Configurações e notificações",
+      "Observabilidade"
+    ],
+    "data_entities": [
+      "User",
+      "Tenant/Workspace",
+      "Plan/Subscription",
+      "Visualization",
+      "Card/Node",
+      "Connection/Edge",
+      "Template",
+      "Notification",
+      "AuditEvent"
+    ],
+    "integrations": [
+      {
+        "system": "Auth provider",
+        "purpose": "Autenticação e sessão",
+        "type": "API/SDK",
+        "frequency": "por requisição"
+      },
+      {
+        "system": "Billing provider",
+        "purpose": "Assinaturas e upgrades",
+        "type": "API/webhook futuro",
+        "frequency": "event driven"
+      },
+      {
+        "system": "Email transacional",
+        "purpose": "Recuperação de senha e confirmações",
+        "type": "API",
+        "frequency": "sob demanda"
+      },
+      {
+        "system": "Analytics/observability",
+        "purpose": "Uso e saúde do produto",
+        "type": "SDK/API",
+        "frequency": "contínuo"
+      }
+    ],
+    "audit_requirements": [
+      "Eventos de autenticação",
+      "Criação e exclusão de visualizações",
+      "Mudanças administrativas",
+      "Eventos de billing"
+    ],
+    "multitenancy_model": "Multi-tenant com isolamento lógico por tenant/workspace desde o MVP."
+  },
+  "security": {
+    "authentication": "Email e senha no MVP, com extensão futura para Google e Microsoft.",
+    "authorization": "Ownership da visualização e isolamento por tenant/workspace; perfis internos auditados.",
+    "secret_management": "Variáveis de ambiente e secret manager do provedor; sem segredos no repo ou frontend.",
+    "sensitive_data_types": [
+      "Dados de conta",
+      "Metadados de assinatura",
+      "Fluxos operacionais criados por clientes"
+    ],
+    "encryption_requirements": {
+      "in_transit": "TLS obrigatório em todo tráfego externo.",
+      "at_rest": "Criptografia provida pelo banco/hosting gerenciado.",
+      "masking": "Mascarar dados sensíveis em logs e telas administrativas quando aplicável."
+    },
+    "retention_policy": "Assunção sugerida: logs por 90 dias e trilhas administrativas/billing por 12 meses, ajustadas após definição jurídica.",
+    "disposal_policy": "Excluir ou anonimizar dados de conta e eventos conforme política de cancelamento e LGPD a formalizar.",
+    "auditable_events": [
+      "Login",
+      "Reset de senha",
+      "Mudanças administrativas",
+      "Eventos de plano/assinatura"
+    ],
+    "compliance_requirements": [
+      "LGPD básica",
+      "Boas práticas de segurança web",
+      "Conformidade contratual do provedor de billing"
+    ]
+  },
+  "quality": {
+    "definition_of_done": [
+      "Fluxo funcional sem quebra",
+      "Testes acordados executados",
+      "UX coerente com o canvas e linguagem do produto",
+      "Persistência validada quando aplicável",
+      "Observabilidade mínima configurada",
+      "Aceite do negócio nos fluxos críticos"
+    ],
+    "acceptance_criteria": [
+      "Usuário acessa o app com login válido",
+      "Cria uma nova visualização",
+      "Cria, move e edita cards",
+      "Conecta cards manualmente e por proximidade",
+      "Salva e reabre o fluxo mantendo estado essencial",
+      "Consegue iniciar por template genérico"
+    ],
+    "test_strategy": {
+      "unit": "Estado local, componentes de card, edge e hooks utilitários.",
+      "integration": "Persistência de visualização, auth, billing e templates.",
+      "contract": "Smoke/contrato das APIs principais de visualização, sessão e billing.",
+      "e2e": "Login, criar fluxo, conectar, salvar e reabrir.",
+      "performance": "Smoke com múltiplos cards para garantir fluidez do canvas no MVP.",
+      "security": "Cobertura básica de auth, autorização e tenant isolation.",
+      "uat": "Teste manual guiado pelo negócio nos fluxos críticos do MVP."
+    },
+    "test_data_strategy": "Usar seeds e fixtures sintéticos com fluxos demonstrativos e sem dados reais de cliente.",
+    "nfr_targets": {
+      "latency": "Interações do canvas percebidas como fluidas em desktop moderno; APIs principais sub-500ms em operações simples, como meta inicial.",
+      "availability": "Assunção sugerida: objetivo inicial de 99,5% sem SLA contratual no MVP.",
+      "throughput": "Suportar carga inicial de usuários individuais e pequenos times sem gargalo aparente de CRUD e renderização.",
+      "recovery": "Recuperação por restore do banco e rollback de release em caso de falha relevante."
+    }
+  },
+  "delivery": {
+    "environments": [
+      "Local",
+      "Preview",
+      "Staging",
+      "Produção"
+    ],
+    "ci_cd": {
+      "merge_checks": [
+        "lint",
+        "typecheck",
+        "tests essenciais",
+        "build do app"
+      ],
+      "release_checks": [
+        "smoke de login",
+        "smoke do canvas",
+        "persistência validada",
+        "rollback preparado"
+      ],
+      "human_approvals": [
+        "Aprovação de produto",
+        "Aprovação de engenharia para go-live",
+        "Aprovação de mudanças de billing quando houver impacto financeiro"
+      ]
+    },
+    "iac_strategy": "Assunção sugerida: configurar infra gerenciada com mínima infraestrutura customizada no MVP; IaC pode entrar gradualmente a partir de staging/produção estabilizados.",
+    "release_strategy": "Releases incrementais e frequentes, com validação em preview/staging antes da promoção para produção.",
+    "mvp_web_launcher_required": "Sim",
+    "rollback_strategy": "Rollback rápido do deploy frontend/backend e restauração de snapshot de banco quando necessário.",
+    "backup_restore_strategy": "Backups automatizados do PostgreSQL e teste de restore em ambiente não produtivo."
+  },
+  "operations": {
+    "logs": [
+      "Logs de auth",
+      "Logs de API",
+      "Logs de falhas do canvas e persistência",
+      "Logs administrativos"
+    ],
+    "metrics": [
+      "Ativação",
+      "Visualizações salvas",
+      "Retorno semanal",
+      "Erros por rota",
+      "Latência de APIs principais"
+    ],
+    "traces": [
+      "Fluxos principais de API e persistência"
+    ],
+    "alerts": [
+      "Falhas de login",
+      "Erros elevados de save/reopen",
+      "Quedas de disponibilidade",
+      "Erros de billing"
+    ],
+    "service_levels": [
+      "Assunção sugerida: objetivo inicial de disponibilidade 99,5% sem SLA contratual externo no MVP"
+    ],
+    "support_owner": "Assunção sugerida: liderança de engenharia/operação do Redscale até nomeação de owner dedicado de continuidade.",
+    "runbooks": [
+      "Login indisponível",
+      "Falha de persistência",
+      "Incidente de billing",
+      "Rollback de release",
+      "Restore de backup"
+    ]
+  },
+  "agent_governance": {
+    "allowed_tasks": [
+      "Uso interno assistivo para pesquisa, redação técnica, análise e apoio a testes",
+      "Apoio à documentação e consolidação de briefing com revisão humana"
+    ],
+    "forbidden_tasks": [
+      "Alterar produção sem aprovação humana",
+      "Operar billing ou permissão de cliente sem aprovação humana",
+      "Tomar decisões autônomas sobre dados de cliente",
+      "Executar ações destrutivas sem checkpoint humano"
+    ],
+    "human_checkpoints": [
+      "Nomeação do sponsor e owner operacional",
+      "Escolha final de provedores de auth e billing",
+      "Liberação de produção",
+      "Mudanças de escopo do MVP",
+      "Definição de retenção/descarte"
+    ],
+    "audit_trail": {
+      "prompts": true,
+      "outputs": true,
+      "approvals": true,
+      "failures": true
+    },
+    "evaluation_strategy": [
+      "Revisão humana de outputs de IA usados internamente",
+      "Registro versionado das recomendações relevantes",
+      "Checagem de aderência a políticas de segurança e dados"
+    ],
+    "versioning_rules": [
+      "Toda decisão consolidada por IA deve ser revisada antes de virar artefato final",
+      "Mudanças de políticas ou fluxos críticos exigem nova rodada de validação humana"
+    ]
+  },
+  "output_packaging": {
+    "output_root": "D:\\Projetos\\PIF-Redscale-20260520-012924",
+    "create_numbered_folders": true,
+    "folders": [
+      {
+        "order": 1,
+        "name": "1. discovery",
+        "purpose": "Contexto inicial, entrevistas, classificadores, problemas, restrições e evidências de discovery."
+      },
+      {
+        "order": 2,
+        "name": "2. prd-produto",
+        "purpose": "PRD técnico, jornadas, casos de uso, regras de negócio e critérios de aceite."
+      },
+      {
+        "order": 3,
+        "name": "3. arquitetura-solucao",
+        "purpose": "Arquitetura, módulos, boundaries, ADRs e decisões técnicas."
+      },
+      {
+        "order": 4,
+        "name": "4. dados-e-integracoes",
+        "purpose": "Modelo de dados, entidades, histórico, contratos e integrações."
+      },
+      {
+        "order": 5,
+        "name": "5. seguranca-e-compliance",
+        "purpose": "Acesso, segurança, auditoria, compliance e proteção de dados."
+      },
+      {
+        "order": 6,
+        "name": "6. qualidade-e-testes",
+        "purpose": "Definition of Done, testes, critérios de aceite e validação."
+      },
+      {
+        "order": 7,
+        "name": "7. devops-e-deploy",
+        "purpose": "Ambientes, pipeline, IaC, release, rollback, backup e deploy."
+      },
+      {
+        "order": 8,
+        "name": "8. operacao-e-observabilidade",
+        "purpose": "Logs, métricas, alertas, runbooks, SLOs e ownership pós-go-live."
+      },
+      {
+        "order": 9,
+        "name": "9. backlog-e-roadmap",
+        "purpose": "Backlog por fases, ondas de entrega e dependências."
+      },
+      {
+        "order": 10,
+        "name": "10. agents-e-governanca",
+        "purpose": "Escopo dos agentes, HITL, auditoria, evals e políticas de automação."
+      }
+    ],
+    "readme_required": true,
+    "readme_sections": [
+      "objetivo do projeto",
+      "ordem de leitura recomendada",
+      "resumo executivo nao tecnico",
+      "owners e aprovadores",
+      "dependencias externas",
+      "pendencias criticas",
+      "avisos gerais",
+      "limites de automacao e HITL"
+    ]
+  },
+  "pending_questions": [
+    {
+      "id": "sponsor_nominal",
+      "question": "Quem é o sponsor nominal com poder final de aprovação?",
+      "status": "pendente"
+    },
+    {
+      "id": "deadline_real",
+      "question": "Existe data fixa de go-live ou janela comercial obrigatória?",
+      "status": "pendente"
+    },
+    {
+      "id": "billing_provider",
+      "question": "Qual provedor de billing será usado no MVP?",
+      "status": "pendente"
+    },
+    {
+      "id": "auth_provider",
+      "question": "Qual provedor de autenticação será usado na implementação?",
+      "status": "pendente"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "Sponsor provisoriamente tratado como a liderança de produto da Redscale.Company.",
+      "reason": "O briefing não nomeia pessoa responsável, mas o PIF exige ownership claro.",
+      "approval_required": true
+    },
+    {
+      "assumption": "Connectivity profile classificado como sempre online.",
+      "reason": "O briefing posiciona o produto como SaaS web em app.redscale.company sem requisito offline.",
+      "approval_required": false
+    },
+    {
+      "assumption": "User scale inicial consolidado como equipe pequena.",
+      "reason": "O briefing menciona indivíduos e times pequenos; a classificação escolheu o vetor mais conservador para produto SaaS colaborável.",
+      "approval_required": false
+    },
+    {
+      "assumption": "Operação e suporte inicialmente sob liderança de engenharia/produto.",
+      "reason": "Não há owner operacional nominal definido no briefing.",
+      "approval_required": true
+    }
+  ],
+  "open_risks": [
+    {
+      "risk": "Escopo amplo demais para o MVP",
+      "impact": "Atraso e perda de foco",
+      "mitigation": "Manter o corte de MVP descrito e empurrar automações/worktree pesado para fases posteriores",
+      "owner": "Produto"
+    },
+    {
+      "risk": "Percepção de produto genérico tipo Miro",
+      "impact": "Baixa diferenciação e retenção",
+      "mitigation": "Priorizar propriedades, conexões por proximidade e narrativa de sistema visual de trabalho",
+      "owner": "Produto/Design"
+    },
+    {
+      "risk": "Decisões tardias sobre auth e billing",
+      "impact": "Retrabalho técnico perto do go-live",
+      "mitigation": "Fechar provedores ainda na fase de arquitetura e antes do desenvolvimento de planos",
+      "owner": "Produto/Engenharia"
+    },
+    {
+      "risk": "Baixa retenção no plano FFA",
+      "impact": "Pouca validação do valor do produto",
+      "mitigation": "Melhorar onboarding, template genérico e métricas de primeira visualização salva",
+      "owner": "Produto/Growth"
+    }
+  ]
+}

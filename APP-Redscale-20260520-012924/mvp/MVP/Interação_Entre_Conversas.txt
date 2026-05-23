@@ -1,0 +1,14 @@
+# As conversas devem ser descartáveis, o modelo do projeto é fixo;
+
+## Antes de trocar de conversa/modelo peça ao modelo atual:
+{ Antes de encerrar, gere um handoff completo no arquivo HANDOFF.md. Inclua contexto técnico, decisões,
+arquivos mexidos, estado atual, próximos passos e riscos. Não omita detalhes importantes. }
+
+## Na nova conversa:
+{ Você está assumindo este projeto a partir de outra conversa; Antes de agir leia o contexto da
+pasta 'regras' e inspecione o git diff atual; depois responda: 1. o que você entendeu, 2. estado atual,
+3. riscos, 4. próximo passo recomendado. Não altere arquivos ainda. }
+
+## Depois de validar:
+{ Pode continuar a partir do HANDOFF.md. Mantenha TASK_LOG.md e DECISIONS.md atualizados. 
+Ao final, atualize HANDOFF.md para a próxima conversa/modelo. }

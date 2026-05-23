@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String
+  passwordHash   String
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  memberships    Membership[]
+  visualizations Visualization[]
+  notifications  Notification[]
+  auditEvents    AuditEvent[]
+}
+
+model Workspace {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  name           String
+  description    String
+  plan           String          @default("FFA")
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  memberships    Membership[]
+  visualizations Visualization[]
+  templates      Template[]
+  notifications  Notification[]
+  subscription   Subscription?
+  auditEvents    AuditEvent[]
+}
+
+model Membership {
+  id          String    @id @default(cuid())
+  role        String    @default("owner")
+  userId      String
+  workspaceId String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+model Visualization {
+  id           String    @id @default(cuid())
+  title        String
+  summary      String    @default("")
+  theme        String    @default("ember")
+  status       String    @default("draft")
+  viewportJson String
+  nodesJson    String
+  edgesJson    String
+  ownerId      String
+  workspaceId  String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  owner        User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Template {
+  id          String     @id @default(cuid())
+  name        String
+  description String
+  nodesJson   String
+  edgesJson   String
+  workspaceId String?
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Notification {
+  id          String     @id @default(cuid())
+  title       String
+  body        String
+  kind        String     @default("info")
+  readAt      DateTime?
+  userId      String?
+  workspaceId String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+}
+
+model Subscription {
+  id          String    @id @default(cuid())
+  workspaceId String    @unique
+  provider    String    @default("pending")
+  plan        String    @default("FFA")
+  status      String    @default("stub")
+  seats       Int       @default(5)
+  renewalAt   DateTime?
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model AuditEvent {
+  id          String     @id @default(cuid())
+  actorId     String?
+  workspaceId String?
+  kind        String
+  details     String
+  createdAt   DateTime   @default(now())
+  actor       User?      @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+}

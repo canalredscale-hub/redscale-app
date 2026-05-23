@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "classifiers": {
+    "delivery_type": "business_system",
+    "interaction_model": "ui_rich",
+    "runtime": "cloud",
+    "connectivity_profile": "always_online",
+    "user_scale": "small_team",
+    "integration_intensity": "few",
+    "data_risk": "medium",
+    "operational_criticality": "medium",
+    "ai_usage": "none",
+    "tenant_model": "multi_tenant",
+    "platform_style": "custom_code"
+  },
+  "primary_preset": "cloud_business_app",
+  "preset_rationale": "runtime = cloud",
+  "active_overlays": [
+    "frontend_light",
+    "multi_tenant"
+  ],
+  "depth_profile": "standard",
+  "skipped_modules": [
+    {
+      "module": "preset_design_discovery_service",
+      "reason": "Skipped because primary_preset = cloud_business_app"
+    },
+    {
+      "module": "preset_local_offline_tool",
+      "reason": "Skipped because primary_preset = cloud_business_app"
+    },
+    {
+      "module": "preset_onprem_business_system",
+      "reason": "Skipped because primary_preset = cloud_business_app"
+    },
+    {
+      "module": "preset_api_integration_service",
+      "reason": "Skipped because primary_preset = cloud_business_app"
+    },
+    {
+      "module": "preset_cloud_corporate_integrated",
+      "reason": "Skipped because primary_preset = cloud_business_app"
+    },
+    {
+      "module": "preset_local_small_team_app",
+      "reason": "Skipped because primary_preset = cloud_business_app"
+    },
+    {
+      "module": "overlay_offline_sync",
+      "reason": "Rule not matched: runtime = offline_first OR connectivity_profile = intermittent"
+    },
+    {
+      "module": "overlay_integrations_heavy",
+      "reason": "Rule not matched: integration_intensity = many"
+    },
+    {
+      "module": "overlay_security_strong",
+      "reason": "Rule not matched: data_risk = high"
+    },
+    {
+      "module": "overlay_ops_advanced",
+      "reason": "Rule not matched: operational_criticality = high"
+    },
+    {
+      "module": "overlay_ai_hitl",
+      "reason": "Rule not matched: ai_usage in {assistive, automated_with_hitl}"
+    },
+    {
+      "module": "overlay_low_code_workflow",
+      "reason": "Rule not matched: platform_style in {low_code_workflow, mixed}"
+    }
+  ],
+  "decision_trace": [
+    {
+      "stage": "depth_profile",
+      "priority": 10,
+      "rule": "data_risk = high OR runtime = on_prem OR user_scale = corporate OR operational_criticality = high OR integration_intensity = many",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "depth_profile",
+      "priority": 20,
+      "rule": "user_scale in {individual, small_team} AND integration_intensity in {none, few} AND data_risk = low AND operational_criticality = low",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "depth_profile",
+      "priority": 99,
+      "rule": "always",
+      "matched": true,
+      "result": "standard"
+    },
+    {
+      "stage": "primary_preset",
+      "priority": 10,
+      "rule": "delivery_type in {prototype, design_service}",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "primary_preset",
+      "priority": 20,
+      "rule": "runtime = local AND connectivity_profile = mostly_offline AND user_scale in {individual, small_team} AND integration_intensity in {none, few}",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "primary_preset",
+      "priority": 30,
+      "rule": "runtime = on_prem",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "primary_preset",
+      "priority": 40,
+      "rule": "interaction_model = api_service",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "primary_preset",
+      "priority": 50,
+      "rule": "runtime = cloud AND (user_scale = corporate OR integration_intensity = many OR operational_criticality = high)",
+      "matched": false,
+      "result": null
+    },
+    {
+      "stage": "primary_preset",
+      "priority": 60,
+      "rule": "runtime = cloud",
+      "matched": true,
+      "result": "cloud_business_app"
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "frontend_light",
+      "rule": "interaction_model in {ui_rich, backoffice_simple, mixed}",
+      "matched": true,
+      "manual": false,
+      "result": "frontend_light"
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "offline_sync",
+      "rule": "runtime = offline_first OR connectivity_profile = intermittent",
+      "matched": false,
+      "manual": false,
+      "result": null
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "integrations_heavy",
+      "rule": "integration_intensity = many",
+      "matched": false,
+      "manual": false,
+      "result": null
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "security_strong",
+      "rule": "data_risk = high",
+      "matched": false,
+      "manual": false,
+      "result": null
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "ops_advanced",
+      "rule": "operational_criticality = high",
+      "matched": false,
+      "manual": false,
+      "result": null
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "multi_tenant",
+      "rule": "tenant_model = multi_tenant",
+      "matched": true,
+      "manual": false,
+      "result": "multi_tenant"
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "ai_hitl",
+      "rule": "ai_usage in {assistive, automated_with_hitl}",
+      "matched": false,
+      "manual": false,
+      "result": null
+    },
+    {
+      "stage": "active_overlays",
+      "overlay": "low_code_workflow",
+      "rule": "platform_style in {low_code_workflow, mixed}",
+      "matched": false,
+      "manual": false,
+      "result": null
+    }
+  ],
+  "warnings": [],
+  "fallbacks": []
+}

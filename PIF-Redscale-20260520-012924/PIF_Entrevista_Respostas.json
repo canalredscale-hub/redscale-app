@@ -1,0 +1,1153 @@
+{
+  "generated_at": "2026-05-20T01:29:24",
+  "classifiers": {
+    "delivery_type": "business_system",
+    "interaction_model": "ui_rich",
+    "runtime": "cloud",
+    "connectivity_profile": "always_online",
+    "user_scale": "small_team",
+    "integration_intensity": "few",
+    "data_risk": "medium",
+    "operational_criticality": "medium",
+    "ai_usage": "none",
+    "tenant_model": "multi_tenant",
+    "platform_style": "custom_code"
+  },
+  "routing": {
+    "ok": true,
+    "classifiers": {
+      "delivery_type": "business_system",
+      "interaction_model": "ui_rich",
+      "runtime": "cloud",
+      "connectivity_profile": "always_online",
+      "user_scale": "small_team",
+      "integration_intensity": "few",
+      "data_risk": "medium",
+      "operational_criticality": "medium",
+      "ai_usage": "none",
+      "tenant_model": "multi_tenant",
+      "platform_style": "custom_code"
+    },
+    "primary_preset": "cloud_business_app",
+    "preset_rationale": "runtime = cloud",
+    "active_overlays": [
+      "frontend_light",
+      "multi_tenant"
+    ],
+    "depth_profile": "standard",
+    "skipped_modules": [
+      {
+        "module": "preset_design_discovery_service",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_local_offline_tool",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_onprem_business_system",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_api_integration_service",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_cloud_corporate_integrated",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "preset_local_small_team_app",
+        "reason": "Skipped because primary_preset = cloud_business_app"
+      },
+      {
+        "module": "overlay_offline_sync",
+        "reason": "Rule not matched: runtime = offline_first OR connectivity_profile = intermittent"
+      },
+      {
+        "module": "overlay_integrations_heavy",
+        "reason": "Rule not matched: integration_intensity = many"
+      },
+      {
+        "module": "overlay_security_strong",
+        "reason": "Rule not matched: data_risk = high"
+      },
+      {
+        "module": "overlay_ops_advanced",
+        "reason": "Rule not matched: operational_criticality = high"
+      },
+      {
+        "module": "overlay_ai_hitl",
+        "reason": "Rule not matched: ai_usage in {assistive, automated_with_hitl}"
+      },
+      {
+        "module": "overlay_low_code_workflow",
+        "reason": "Rule not matched: platform_style in {low_code_workflow, mixed}"
+      }
+    ],
+    "decision_trace": [
+      {
+        "stage": "depth_profile",
+        "priority": 10,
+        "rule": "data_risk = high OR runtime = on_prem OR user_scale = corporate OR operational_criticality = high OR integration_intensity = many",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "depth_profile",
+        "priority": 20,
+        "rule": "user_scale in {individual, small_team} AND integration_intensity in {none, few} AND data_risk = low AND operational_criticality = low",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "depth_profile",
+        "priority": 99,
+        "rule": "always",
+        "matched": true,
+        "result": "standard"
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 10,
+        "rule": "delivery_type in {prototype, design_service}",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 20,
+        "rule": "runtime = local AND connectivity_profile = mostly_offline AND user_scale in {individual, small_team} AND integration_intensity in {none, few}",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 30,
+        "rule": "runtime = on_prem",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 40,
+        "rule": "interaction_model = api_service",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 50,
+        "rule": "runtime = cloud AND (user_scale = corporate OR integration_intensity = many OR operational_criticality = high)",
+        "matched": false,
+        "result": null
+      },
+      {
+        "stage": "primary_preset",
+        "priority": 60,
+        "rule": "runtime = cloud",
+        "matched": true,
+        "result": "cloud_business_app"
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "frontend_light",
+        "rule": "interaction_model in {ui_rich, backoffice_simple, mixed}",
+        "matched": true,
+        "manual": false,
+        "result": "frontend_light"
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "offline_sync",
+        "rule": "runtime = offline_first OR connectivity_profile = intermittent",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "integrations_heavy",
+        "rule": "integration_intensity = many",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "security_strong",
+        "rule": "data_risk = high",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "ops_advanced",
+        "rule": "operational_criticality = high",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "multi_tenant",
+        "rule": "tenant_model = multi_tenant",
+        "matched": true,
+        "manual": false,
+        "result": "multi_tenant"
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "ai_hitl",
+        "rule": "ai_usage in {assistive, automated_with_hitl}",
+        "matched": false,
+        "manual": false,
+        "result": null
+      },
+      {
+        "stage": "active_overlays",
+        "overlay": "low_code_workflow",
+        "rule": "platform_style in {low_code_workflow, mixed}",
+        "matched": false,
+        "manual": false,
+        "result": null
+      }
+    ],
+    "warnings": [],
+    "fallbacks": []
+  },
+  "answers": [
+    {
+      "id": "project_name",
+      "phase": "Motor Inicial",
+      "block": "core_identity",
+      "title": "Nome do projeto",
+      "prompt": "Qual é o nome do projeto?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Redscale.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "sponsor",
+      "phase": "Motor Inicial",
+      "block": "core_identity",
+      "title": "Sponsor",
+      "prompt": "Quem responde pelo projeto e tem poder real de aprovação?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Assunção sugerida: liderança de produto da Redscale.Company responsável pelo lançamento e pela direção do SaaS Redscale.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "approvers",
+      "phase": "Motor Inicial",
+      "block": "core_identity",
+      "title": "Aprovadores",
+      "prompt": "Quem aprova produto, orçamento, segurança e entrada em uso?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Assunção sugerida: liderança de produto, liderança de engenharia, design/produto e responsável comercial-financeiro por billing e go-to-market.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "problem",
+      "phase": "Motor Inicial",
+      "block": "core_problem_value",
+      "title": "Problema central",
+      "prompt": "Qual problema real precisa ser resolvido?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Profissionais e times estruturam processos, raciocínios e operações de forma fragmentada em planilhas, quadros genéricos, documentos, ferramentas de notas, CRMs rígidos e fluxogramas estáticos.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "expected_outcome",
+      "phase": "Motor Inicial",
+      "block": "core_problem_value",
+      "title": "Resultado esperado",
+      "prompt": "O que precisa mudar para considerar a iniciativa bem-sucedida?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Entregar um SaaS em que usuários consigam criar, editar, conectar, salvar, reabrir e reutilizar fluxos visuais úteis em um canvas simples e inteligente.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "urgency",
+      "phase": "Motor Inicial",
+      "block": "core_problem_value",
+      "title": "Urgência",
+      "prompt": "Por que isso precisa acontecer agora?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "O produto precisa nascer com posicionamento claro de whiteboard inteligente para validar tese, adoção e retenção antes de ampliar escopo para automações e operações mais complexas.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "success_metric",
+      "phase": "Motor Inicial",
+      "block": "core_problem_value",
+      "title": "Métrica de sucesso",
+      "prompt": "Como o sucesso será medido?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "North star sugerida no briefing: número de visualizações úteis salvas por usuários ativos, com referência operacional de fluxos salvos com pelo menos 5 cards e 4 conexões.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "value_hypothesis",
+      "phase": "Motor Inicial",
+      "block": "core_problem_value",
+      "title": "Hipótese de valor",
+      "prompt": "Qual ganho, economia, redução de risco ou melhoria operacional se espera obter?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Redução de fragmentação e do tempo para estruturar processos, melhoria de clareza visual, reaproveitamento de fluxos e evolução do canvas para sistema visual de trabalho recorrente.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "business_context",
+      "phase": "Motor Inicial",
+      "block": "core_users_process",
+      "title": "Contexto de negócio",
+      "prompt": "Em que área, processo ou operação esse projeto se encaixa?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "SaaS B2B/B2C vendido inicialmente no Brasil como whiteboard inteligente para fluxos visuais dinâmicos, com evolução futura para sistema visual de processos, fluxos, automações e operações.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "primary_users",
+      "phase": "Motor Inicial",
+      "block": "core_users_process",
+      "title": "Usuários principais",
+      "prompt": "Quem usa, opera, aprova ou depende do resultado?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Usuários primários: freelancers, consultores, analistas, criadores, gestores de projeto, designers de processo, produtores digitais, empreendedores solo e pequenos times de agências, consultorias, PMEs, times comerciais, atendimento, suporte e operações.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "critical_flows",
+      "phase": "Motor Inicial",
+      "block": "core_users_process",
+      "title": "Fluxos críticos",
+      "prompt": "Quais são os 3 a 5 fluxos mais importantes?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "1) login e acesso ao app; 2) criar nova visualização a partir de tela em branco ou template; 3) criar, mover, redimensionar e personalizar cards; 4) conectar cards manualmente e por proximidade/sobreposição; 5) salvar e reabrir visualizações; 6) listar visualizações existentes.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "current_process",
+      "phase": "Motor Inicial",
+      "block": "core_users_process",
+      "title": "Processo atual",
+      "prompt": "Como isso funciona hoje, na prática?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Hoje a necessidade é atendida por uma combinação fragmentada de planilhas, quadros genéricos, documentos, ferramentas de notas, CRMs rígidos e fluxogramas estáticos sem inteligência operacional.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "bottlenecks",
+      "phase": "Motor Inicial",
+      "block": "core_users_process",
+      "title": "Gargalos e exceções",
+      "prompt": "Onde o processo quebra, atrasa, retrabalha ou funciona em exceção?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Fragmentação de informação, baixa navegabilidade, pouca reutilização, diagramas estáticos, ferramentas rígidas para processos mutáveis e ausência de uma tela única para estruturar e evoluir fluxos reais.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "product_objective",
+      "phase": "Motor Inicial",
+      "block": "core_scope_constraints",
+      "title": "Objetivo do produto",
+      "prompt": "Qual transformação mínima o produto precisa entregar?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Criar um canvas SaaS visual e flexível onde qualquer pessoa consiga construir fluxos, mapas, processos e sistemas visuais de trabalho usando cards conectáveis e persistidos.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "mvp_scope",
+      "phase": "Motor Inicial",
+      "block": "core_scope_constraints",
+      "title": "Escopo MVP",
+      "prompt": "O que obrigatoriamente entra no MVP?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Entram no MVP: login simples; tela principal com logo, botão Ver tudo, botão Nova visualização, configuração e notificação; canvas com React Flow; empty state animado; criar/listar/abrir visualizações; criar/mover/redimensionar cards; editar título, cor, forma e campos visíveis; conexão manual e por proximidade; editar cor da conexão; sinalizar conexão ativa; salvar e reabrir visualização; template genérico inicial; Background, Controls, MiniMap e painel lateral de propriedades.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "non_scope",
+      "phase": "Motor Inicial",
+      "block": "core_scope_constraints",
+      "title": "Não escopo",
+      "prompt": "O que fica explicitamente fora desta fase?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Ficam fora do MVP: colaboração em tempo real, multiplayer, integrações externas pesadas, gatilhos, API pública, webhooks, comportamento CRM, dados externos, billing complexo, permissões avançadas, workspaces corporativos complexos, automação real, SSO, marketplace de templates, comentários, auditoria completa, relatórios avançados, mobile completo e fluxo interno obrigatório.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "deadline",
+      "phase": "Motor Inicial",
+      "block": "core_scope_constraints",
+      "title": "Prazo",
+      "prompt": "Existe marco fixo ou janela de entrega relevante?",
+      "selected_options": [
+        "Precisa ser descoberto"
+      ],
+      "details": "Não existe marco fixo explícito no briefing. Assunção sugerida para planejamento: cortar um MVP tecnicamente liberável em 8 a 12 semanas após fechamento de design, stack e ownership nominal.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "constraints",
+      "phase": "Motor Inicial",
+      "block": "core_scope_constraints",
+      "title": "Capacidade e restrições",
+      "prompt": "Quais limitações de time, orçamento, stack ou fornecedor já existem?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Restrições confirmadas: foco Brasil e interface pt-BR; posicionamento inicial como whiteboard inteligente, não CRM; checkout inicial só por cartão; sem colaboração em tempo real no MVP; arquitetura preparada para persistência, subfluxos, worktree, templates, dados externos e automações futuras; stack sugerida baseada em Next.js, TypeScript e React Flow. Restrições de time e orçamento não foram explicitadas.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "external_dependencies",
+      "phase": "Motor Inicial",
+      "block": "core_scope_constraints",
+      "title": "Dependências externas",
+      "prompt": "O projeto depende de terceiros, integração externa ou aprovação externa?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Dependências externas esperadas: biblioteca React Flow, provedor de autenticação, PostgreSQL/Prisma, provedor de billing por assinatura com cartão, e-mail transacional e plataforma de deploy/hosting. Fornecedores nominais ainda não foram fechados no briefing.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "access_profile",
+      "phase": "Motor Inicial",
+      "block": "core_data_access",
+      "title": "Perfil de acesso",
+      "prompt": "Já existe alguma separação entre administrador, operador, aprovador, leitor ou auditor?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "No MVP, a separação mínima recomendada é usuário autenticado dono das visualizações, com isolamento por tenant/workspace, além de administração interna do produto. Permissões granulares por membros ficam para fases posteriores.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "handled_data",
+      "phase": "Motor Inicial",
+      "block": "core_data_access",
+      "title": "Dados manipulados",
+      "prompt": "Que tipos de dados a solução vai manipular ou armazenar?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Contas de usuário, credenciais de autenticação, visualizações, nodes/cards, edges/conexões, viewport, propriedades visuais, templates, configurações, metadados de plano/assinatura e eventos básicos de uso.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "data_sensitivity",
+      "phase": "Motor Inicial",
+      "block": "core_data_access",
+      "title": "Sensibilidade",
+      "prompt": "Esses dados são sensíveis, pessoais, financeiros ou sigilosos?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "O MVP lida com dados pessoais básicos de conta e com dados operacionais/estruturais dos fluxos dos clientes. O nível sugerido é médio: não há indicação de dado altamente regulado no briefing, mas há conteúdo de negócio do cliente e dados de autenticação.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "data_loss_impact",
+      "phase": "Motor Inicial",
+      "block": "core_data_access",
+      "title": "Impacto de perda",
+      "prompt": "O que acontece se dados forem perdidos, corrompidos ou ficarem indisponíveis?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Perda ou corrupção de dados compromete fluxos salvos, interrompe reaproveitamento do trabalho do usuário, reduz confiança no produto e pode gerar churn, especialmente se visualizações usadas no dia a dia forem perdidas.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "basic_compliance",
+      "phase": "Motor Inicial",
+      "block": "core_data_access",
+      "title": "Compliance básico",
+      "prompt": "Existe exigência legal, contratual ou regulatória relevante?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Exigências básicas esperadas: LGPD para dados de conta e uso no Brasil, boas práticas de autenticação e segurança, e aderência contratual/comercial do provedor de billing. Não há regulação setorial pesada confirmada.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "main_risks",
+      "phase": "Motor Inicial",
+      "block": "core_data_access",
+      "title": "Riscos principais",
+      "prompt": "Quais riscos mais preocupam hoje?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Riscos principais: escopo amplo demais; virar um Miro genérico sem diferenciação; complexidade técnica cedo demais; baixa retenção no plano FFA; UI confusa com excesso de opções; atraso se billing/auth/workspace forem decididos tarde.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "delivery_type",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Tipo de entrega",
+      "prompt": "O projeto é mais próximo de protótipo, serviço de discovery/design, ferramenta interna, sistema de negócio ou sistema crítico?",
+      "selected_options": [
+        "Sistema de negócio ou crítico"
+      ],
+      "details": "Produto SaaS de negócio com uso real em processos e fluxos de trabalho, sem indicação de sistema mission critical no MVP.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "interaction_model",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Modelo principal de interação",
+      "prompt": "O uso principal será interface rica, backoffice simples, API/serviço, automação/workflow ou misto?",
+      "selected_options": [
+        "Interface rica"
+      ],
+      "details": "O uso principal é uma interface visual rica centrada em canvas, cards, edges, painel lateral e navegação web.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "runtime",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Runtime",
+      "prompt": "A solução deve rodar localmente, offline-first, on-prem, cloud ou híbrido?",
+      "selected_options": [
+        "Cloud ou híbrido"
+      ],
+      "details": "SaaS hospedado em app.redscale.company, com operação principal em ambiente cloud acessado por navegador.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "connectivity_profile",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Perfil de conectividade",
+      "prompt": "O uso será sempre online, intermitente ou majoritariamente offline?",
+      "selected_options": [
+        "Sempre online"
+      ],
+      "details": "Assunção sugerida coerente com o modelo SaaS web no domínio app.redscale.company e sem requisito offline no briefing.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "user_scale",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Escala de usuários",
+      "prompt": "O uso será individual, equipe pequena, multiárea ou corporativo?",
+      "selected_options": [
+        "Equipe pequena"
+      ],
+      "details": "O uso inicial mais provável combina profissionais individuais e times pequenos. A classificação foi fechada em equipe pequena para refletir colaboração leve e expansão posterior.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "integration_intensity",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Intensidade de integrações",
+      "prompt": "Haverá nenhuma, poucas ou muitas integrações relevantes?",
+      "selected_options": [
+        "Poucas"
+      ],
+      "details": "No MVP há poucas integrações relevantes: autenticação, billing, e-mail/analytics e infraestrutura. O próprio briefing exclui integrações externas pesadas do MVP.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "data_risk",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Risco dos dados",
+      "prompt": "O risco de dados é baixo, médio ou alto?",
+      "selected_options": [
+        "Médio"
+      ],
+      "details": "Há dados de conta, uso e fluxos operacionais dos clientes, mas sem evidência de dado altamente sensível ou regulado na fase inicial.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "operational_criticality",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Criticidade operacional",
+      "prompt": "A operação tolera falha com facilidade ou é de alta criticidade?",
+      "selected_options": [
+        "Média"
+      ],
+      "details": "O produto apoia operações e organização de trabalho, mas o briefing não o posiciona como sistema cuja falha cause parada operacional severa no MVP.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "ai_usage",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Uso de IA",
+      "prompt": "Haverá nenhum uso de IA, uso assistivo ou automação com HITL?",
+      "selected_options": [
+        "Nenhum"
+      ],
+      "details": "O produto é chamado de whiteboard inteligente, mas o briefing não define uso de IA no runtime do MVP nem automação assistiva obrigatória ao usuário final.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "tenant_model",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Modelo de isolamento",
+      "prompt": "A solução atende um único contexto, várias unidades ou vários tenants/clientes?",
+      "selected_options": [
+        "Multi-tenant"
+      ],
+      "details": "Por ser um SaaS com planos FFA, Pro e Business, domínios de conta e workspaces futuros, o modelo operacional recomendado é multi-tenant desde a fundação.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "platform_style",
+      "phase": "Classificadores",
+      "block": "classifier_block",
+      "title": "Estilo de plataforma",
+      "prompt": "O projeto será custom code, low-code/workflow ou misto?",
+      "selected_options": [
+        "Custom code"
+      ],
+      "details": "Stack sugerida de desenvolvimento sob medida com Next.js, React, TypeScript, React Flow, Tailwind, shadcn/ui, Zustand, TanStack Query e PostgreSQL/Prisma.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "use_cases",
+      "phase": "Motor Final",
+      "block": "core_final_product",
+      "title": "Casos de uso",
+      "prompt": "Quais casos de uso precisam existir para o MVP funcionar de verdade?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Casos de uso centrais do MVP: criar visualizações em branco ou a partir de template; mapear processos, raciocínios e estruturas; conectar etapas e decisões; salvar e reabrir fluxos; apresentar fluxos para consulta; reutilizar templates genéricos.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "flow_criticality",
+      "phase": "Motor Final",
+      "block": "core_final_product",
+      "title": "Criticidade por fluxo",
+      "prompt": "Quais fluxos são críticos, importantes e apenas convenientes?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Críticos: autenticação, abrir o canvas, criar cards, conectar cards, salvar e reabrir. Importantes: listar visualizações, aplicar template genérico, editar propriedades. Convenientes: notificações iniciais e ajustes cosméticos não bloqueantes.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "business_rules",
+      "phase": "Motor Final",
+      "block": "core_final_product",
+      "title": "Regras de negócio",
+      "prompt": "Quais regras de negócio não podem ser violadas?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Regras centrais: o posicionamento inicial não deve usar CRM; o produto deve nascer como whiteboard inteligente; colaboração em tempo real não entra no MVP; checkout inicial apenas por cartão; a interface ao usuário deve falar em cards e conexões, não em nodes e edges; o estado do canvas deve ser persistido com nodes, edges, viewport e propriedades essenciais.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "permissions",
+      "phase": "Motor Final",
+      "block": "core_final_product",
+      "title": "Permissões",
+      "prompt": "O que cada perfil pode ver, criar, editar, aprovar, exportar ou excluir?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Permissões mínimas recomendadas: usuário autenticado pode ver, criar, editar e excluir as próprias visualizações; administração interna do produto pode atuar em suporte, billing e moderação; aprovação humana é mais relevante para evoluções de produto e billing do que para o uso cotidiano do canvas no MVP.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "modules",
+      "phase": "Motor Final",
+      "block": "core_final_architecture",
+      "title": "Módulos principais",
+      "prompt": "Quais módulos ou domínios principais a solução precisa ter?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Módulos principais: autenticação e sessão; onboarding/login; gestão de visualizações; motor de canvas React Flow; cards; conexões; templates; persistência de flow; configurações do usuário; notificações básicas; billing e planos; observabilidade e analytics.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "data_model",
+      "phase": "Motor Final",
+      "block": "core_final_architecture",
+      "title": "Modelo de dados",
+      "prompt": "Quais entidades e dados obrigatórios existem?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Entidades obrigatórias: User, Tenant/Workspace, Subscription/Plan, View/Visualization, Node/Card, Edge/Connection, Template, Session, Notification e AuditEvent/ChangeLog mínimo para autenticação, billing e eventos estruturais.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "minimal_audit",
+      "phase": "Motor Final",
+      "block": "core_final_architecture",
+      "title": "Auditoria mínima",
+      "prompt": "Quais ações precisam deixar trilha de histórico ou auditoria?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Auditoria mínima recomendada: login/logout, criação/renomeação/exclusão de visualização, alterações estruturais importantes de fluxo, eventos de assinatura/billing e ações administrativas internas. Auditoria detalhada completa fica para fases posteriores.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "base_integrations",
+      "phase": "Motor Final",
+      "block": "core_final_architecture",
+      "title": "Integrações base",
+      "prompt": "Quais integrações obrigatórias já estão confirmadas?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Categorias base confirmadas por contexto: autenticação, billing/assinatura, e-mail transacional e analytics/observabilidade. Fornecedores nominais continuam pendentes entre opções sugeridas no briefing.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "output_directory",
+      "phase": "Motor Final",
+      "block": "core_final_architecture",
+      "title": "Diretório de saída",
+      "prompt": "Em qual diretório a saída final deve ser gerada?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "D:\\Projetos",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "authentication",
+      "phase": "Motor Final",
+      "block": "core_final_security_min",
+      "title": "Autenticação",
+      "prompt": "Como o usuário ou sistema vai se autenticar?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Login por e-mail e senha no MVP, com possibilidade futura de login Google e Microsoft. Recomenda-se usar um provedor maduro de auth ou Auth.js para reduzir risco operacional.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "authorization",
+      "phase": "Motor Final",
+      "block": "core_final_security_min",
+      "title": "Autorização",
+      "prompt": "Como as permissões serão controladas?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Controle por sessão autenticada e ownership da visualização, com isolamento por tenant/workspace. Perfis granulares de membro, aprovador e auditor podem ser adicionados no plano Business.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "secrets",
+      "phase": "Motor Final",
+      "block": "core_final_security_min",
+      "title": "Segredos",
+      "prompt": "Como segredos, tokens e chaves serão geridos?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Segredos, tokens e chaves devem ficar apenas em variáveis de ambiente e cofre do provedor de hosting; nunca no cliente nem no repositório. Rotação mínima para chaves de billing, auth e e-mail.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "retention",
+      "phase": "Motor Final",
+      "block": "core_final_security_min",
+      "title": "Retenção mínima",
+      "prompt": "Quanto tempo dados e logs precisam ser mantidos?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Assunção sugerida: logs operacionais por 90 dias, trilha de billing e eventos administrativos por 12 meses, e dados de produto mantidos enquanto a conta estiver ativa ou conforme política comercial/LGPD a ser formalizada.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "test_strategy",
+      "phase": "Motor Final",
+      "block": "core_final_quality",
+      "title": "Estratégia mínima de testes",
+      "prompt": "Quais tipos de teste são obrigatórios antes de liberar uma versão?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Obrigatórios antes de liberar: testes unitários para estado e componentes críticos; testes de integração para persistência, auth e billing; smoke/contrato para APIs; E2E dos fluxos de login, criar card, conectar, salvar e reabrir; teste manual/UAT para experiência do canvas; verificação básica de performance e segurança para autenticação e tenant isolation.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "definition_of_done",
+      "phase": "Motor Final",
+      "block": "core_final_quality",
+      "title": "Definition of Done",
+      "prompt": "Quando uma funcionalidade pode ser considerada pronta?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Uma funcionalidade está pronta quando entrega o fluxo previsto sem quebra, passa nos testes acordados, tem UX coerente com o produto, persiste corretamente quando aplicável, possui observabilidade mínima e foi validada pelo negócio nos fluxos críticos.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "acceptance_criteria",
+      "phase": "Motor Final",
+      "block": "core_final_quality",
+      "title": "Critérios de aceite",
+      "prompt": "Como o negócio vai validar cada fluxo crítico?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "O negócio valida o MVP quando um usuário consegue acessar o app, criar nova visualização, listar e abrir visualizações, criar e mover cards, editar título/cor/forma, conectar cards manualmente e por proximidade, salvar o fluxo, reabri-lo depois e iniciar por template genérico sem precisar de treinamento complexo.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "backup_restore",
+      "phase": "Motor Final",
+      "block": "core_final_continuity",
+      "title": "Backup e restauração",
+      "prompt": "O que precisa de backup e como a restauração será validada?",
+      "selected_options": [
+        "Existe parcialmente"
+      ],
+      "details": "Recomenda-se backup automatizado do banco PostgreSQL e validação periódica de restauração em ambiente não produtivo. O foco inicial deve ser garantir recuperação de visualizações, templates e dados de conta.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "update_strategy",
+      "phase": "Motor Final",
+      "block": "core_final_continuity",
+      "title": "Estratégia de atualização",
+      "prompt": "Como novas versões serão instaladas ou liberadas?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Liberação recomendada via pipeline de CI/CD com ambientes de preview, staging e produção, promovendo releases incrementais do frontend/backend e rollback rápido se auth, persistência ou canvas falharem.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "continuity_owner",
+      "phase": "Motor Final",
+      "block": "core_final_continuity",
+      "title": "Owner de continuidade",
+      "prompt": "Quem monitora, corrige e sustenta a solução depois do go-live?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Assunção sugerida: ownership inicial compartilhado entre liderança de produto e liderança de engenharia da Redscale até existir owner operacional/duty definido para sustentação pós-go-live.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "frontend_surfaces",
+      "phase": "Motor Final",
+      "block": "overlay_frontend_light",
+      "title": "Pontos de interação",
+      "prompt": "Quais telas, formulários, dashboards ou passos de navegação existem?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Superfícies esperadas: /, /login, /forgot-password, /reset-password, /pricing, /app, /app/views, /app/views/new, /app/views/:viewId, /app/settings, /app/notifications e /app/billing; além de empty state animado, header superior e painel lateral contextual do canvas.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "frontend_accessibility",
+      "phase": "Motor Final",
+      "block": "overlay_frontend_light",
+      "title": "Responsividade e acessibilidade",
+      "prompt": "Existe exigência mínima de mobile, desktop, responsividade ou acessibilidade?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Prioridade para desktop com adaptação mínima para telas menores, UI limpa e de baixo ruído, contraste e navegação coerentes, estados vazios orientativos e meta de acessibilidade básica para fluxos principais. Recomendação: baseline WCAG AA nos caminhos críticos.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "mvp_launcher",
+      "phase": "Motor Final",
+      "block": "overlay_frontend_light",
+      "title": "Atalho de execução do MVP",
+      "prompt": "No desenvolvimento do MVP, precisa criar run-mvp.cmd e run-mvp.command para abrir o frontend web?",
+      "selected_options": [
+        "Sim"
+      ],
+      "details": "Sim. Vale criar run-mvp.cmd e run-mvp.command para facilitar a abertura local do frontend web durante o desenvolvimento do MVP.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "agent_scope",
+      "phase": "Motor Final",
+      "block": "overlay_ai_hitl",
+      "title": "Escopo dos agentes",
+      "prompt": "Quais atividades poderão ser assistidas ou executadas por IA/agentes?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "No produto MVP não há agente/IA rodando para o usuário final. Se a equipe usar IA internamente, o escopo aceitável é apoio assistivo a discovery, escrita técnica, testes e análise, nunca execução autônoma em produção sobre dados de clientes.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "forbidden_agent_tasks",
+      "phase": "Motor Final",
+      "block": "overlay_ai_hitl",
+      "title": "Tarefas proibidas",
+      "prompt": "Quais ações os agentes não podem executar de forma autônoma?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Agentes não podem alterar billing, permissão, segredo, dado de cliente ou publicar mudanças em produção sem aprovação humana explícita; também não podem tomar decisões autônomas de produto em nome do sponsor.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "human_checkpoints",
+      "phase": "Motor Final",
+      "block": "overlay_ai_hitl",
+      "title": "Checkpoints humanos",
+      "prompt": "Em quais pontos a aprovação humana será obrigatória?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Checkpoints humanos obrigatórios: definição de sponsor nominal, escolha de provedores de auth e billing, aprovação de release para produção, mudanças de escopo do MVP, política de retenção/descarte e qualquer ação com impacto financeiro ou em dados de clientes.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    },
+    {
+      "id": "agent_audit",
+      "phase": "Motor Final",
+      "block": "overlay_ai_hitl",
+      "title": "Auditoria de agentes",
+      "prompt": "Como prompts, outputs, aprovações e falhas serão registrados?",
+      "selected_options": [
+        "Já está definido"
+      ],
+      "details": "Se IA for usada internamente pela equipe, registrar prompts, outputs, revisões, aprovações e falhas em trilha de trabalho versionada. No MVP do produto não há requisito de auditoria de agentes em runtime porque o runtime não depende de IA.",
+      "source": "human+inference",
+      "confidence": 0.93,
+      "requires_human_confirmation": false,
+      "future_point": false
+    }
+  ],
+  "future_points": []
+}

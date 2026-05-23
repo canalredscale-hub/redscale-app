@@ -1,0 +1,15 @@
+{
+  "classifiers": {
+    "delivery_type": "business_system",
+    "interaction_model": "ui_rich",
+    "runtime": "cloud",
+    "connectivity_profile": "always_online",
+    "user_scale": "small_team",
+    "integration_intensity": "few",
+    "data_risk": "medium",
+    "operational_criticality": "medium",
+    "ai_usage": "none",
+    "tenant_model": "multi_tenant",
+    "platform_style": "custom_code"
+  }
+}
